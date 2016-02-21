@@ -26,34 +26,33 @@ We then apply filter to image and extract blobs. This is convinient to count and
 Set width and height of blobs. 
 
 
-`            BlobCounterBase bc = new BlobCounter();`
-            `bc.FilterBlobs = true;`
-            `bc.MinWidth = blobWidth;`
-            `bc.MinHeight = blobHeight;`
-            `bc.ObjectsOrder = ObjectsOrder.Size;`
+`BlobCounterBase bc = new BlobCounter();`
+`bc.FilterBlobs = true;`
+`bc.MinWidth = blobWidth;`
+`bc.MinHeight = blobHeight;`
+`bc.ObjectsOrder = ObjectsOrder.Size;`
 
-            `Bitmap redBlobs = image;`
-            `bc.ProcessImage(redBlobs);`
+`Bitmap redBlobs = image;`
+`bc.ProcessImage(redBlobs);`
 
 
 After proccesing bitmap, we can extract blobs. count them or manipulete in some way.
 
 
-`            Blob[] blobs = bc.GetObjectsInformation();`
-            `bc.ExtractBlobsImage(redBlobs, blobs[0], true);`
+`Blob[] blobs = bc.GetObjectsInformation();`
+`bc.ExtractBlobsImage(redBlobs, blobs[0], true);`
 
-            `Merge roses = new Merge();`
-            `Bitmap resultImage = blobs[0].Image.ToManagedImage();`
+`Merge roses = new Merge();``
+`Bitmap resultImage = blobs[0].Image.ToManagedImage();``
 
-            `for (int j = 1; j < blobs.Length; j++)`
-            `{`
-                `bc.ExtractBlobsImage(redBlobs, blobs[j], true);`
-                `roses.OverlayImage = blobs[j].Image.ToManagedImage();`
-                `resultImage = roses.Apply(resultImage);`
-            `}`
+`for (int j = 1; j < blobs.Length; j++)`
+`{`
+   `bc.ExtractBlobsImage(redBlobs, blobs[j], true);`
+   `roses.OverlayImage = blobs[j].Image.ToManagedImage();`
+   `resultImage = roses.Apply(resultImage);`
+`}`
 
-           `return resultImage;`
-
+`return resultImage;`
 
 ## GUI
 
